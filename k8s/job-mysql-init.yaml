@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mysql-init
+  namespace: trip-currency
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: mysql-client
+          image: mysql:8.4.5
+          command: ["/bin/sh","-lc"]
+          args:
+            - |
+              until mysqladmin ping -h mysql -u root -ppassword --silent; do echo waiting for mysql; sleep 3; done;
+              mysql -h mysql -u root -ppassword < /sql/init-db.sql
+          volumeMounts:
+            - name: schema
+              mountPath: /sql
+      volumes:
+        - name: schema
+          configMap:
+            name: mysql-schema
+            items:
+              - key: init-db.sql
+                path: init-db.sql
