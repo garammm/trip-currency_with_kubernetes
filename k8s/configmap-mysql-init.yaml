@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-init
+  namespace: trip-currency
+data:
+  init-db.sql: |
+    # Your init SQL is large; mounting full SQL from scripts/init-db.sql in a ConfigMap is not ideal.
+    # For brevity, we create DB and user; recommend using a Job to import full SQL from repo or an initContainer copying from a mounted volume.
+    CREATE DATABASE IF NOT EXISTS currency_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CREATE USER IF NOT EXISTS 'currency_user'@'%' IDENTIFIED BY 'password';
+    GRANT ALL PRIVILEGES ON currency_db.* TO 'currency_user'@'%';
+    FLUSH PRIVILEGES;

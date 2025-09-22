@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: localstack
+  namespace: trip-currency
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: localstack
+  template:
+    metadata:
+      labels:
+        app: localstack
+    spec:
+      containers:
+        - name: localstack
+          image: localstack/localstack:3.0
+          ports:
+            - containerPort: 4566
+          env:
+            - name: SERVICES
+              value: "s3,dynamodb,sqs,sns,lambda,apigateway,cloudwatch,logs,iam,sts"
+            - name: DEBUG
+              value: "0"
+            - name: DATA_DIR
+              value: "/var/lib/localstack/data"
+            - name: DEFAULT_REGION
+              value: "ap-northeast-2"
+            - name: LOCALSTACK_HOST
+              value: "localhost"
+            - name: ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: shared-env
+                  key: ENVIRONMENT
+          volumeMounts:
+            - name: localstack-data
+              mountPath: /var/lib/localstack
+            - name: init-scripts
+              mountPath: /etc/localstack/init/ready.d
+      volumes:
+        - name: localstack-data
+          emptyDir: {}
+        - name: init-scripts
+          configMap:
+            name: localstack-init
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: localstack
+  namespace: trip-currency
+spec:
+  selector:
+    app: localstack
+  ports:
+    - name: http
+      port: 4566
+      targetPort: 4566
+      protocol: TCP

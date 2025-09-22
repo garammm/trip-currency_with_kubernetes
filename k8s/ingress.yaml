@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: trip-currency-ingress
+  namespace: trip-currency
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: trip.localtest.me
+      http:
+        paths:
+          - path: /currency
+            pathType: Prefix
+            backend:
+              service:
+                name: currency-service
+                port:
+                  number: 8000
+          - path: /ranking
+            pathType: Prefix
+            backend:
+              service:
+                name: ranking-service
+                port:
+                  number: 8000
+          - path: /history
+            pathType: Prefix
+            backend:
+              service:
+                name: history-service
+                port:
+                  number: 8000

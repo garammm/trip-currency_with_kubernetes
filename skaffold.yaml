@@ -1,0 +1,45 @@
+apiVersion: skaffold/v4beta10
+kind: Config
+metadata:
+  name: trip-currency
+build:
+  artifacts:
+    - image: currency-service
+      context: services/currency-service
+      docker:
+        dockerfile: Dockerfile
+    - image: frontend
+      context: frontend
+      docker:
+        dockerfile: Dockerfile
+    - image: ranking-service
+      context: services/ranking-service
+      docker:
+        dockerfile: Dockerfile
+    - image: history-service
+      context: services/history-service
+      docker:
+        dockerfile: Dockerfile
+    - image: data-ingestor
+      context: services/data-ingestor
+      docker:
+        dockerfile: Dockerfile
+manifests:
+  rawYaml:
+    - k8s/namespace.yaml
+    - k8s/configmap-env.yaml
+    - k8s/configmap-localstack-init.yaml
+    - k8s/localstack.yaml
+    - k8s/configmap-mysql-init.yaml
+    - k8s/mysql-redis.yaml
+    - k8s/apps.yaml
+    - k8s/ingress.yaml
+deploy:
+  kubectl: {}
+profiles:
+  - name: docker-desktop
+    activation:
+      - kubeContext: docker-desktop
+    patches: []
+  - name: kind
+    patches: []
