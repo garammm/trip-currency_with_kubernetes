@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - mysql-redis.yaml
+  - localstack.yaml
+  - configmap-env.yaml
+  - configmap-localstack-init.yaml
+  - configmap-mysql-init.yaml
+  - configmap-mysql-schema.yaml
+  - job-mysql-init.yaml
+  - apps.yaml
+  - frontend.yaml
+
+images:
+  - name: currency-service
+    newName: ghcr.io/garammm/trip-currency-currency
+    newTag: sha-PLACEHOLDER
+  - name: ranking-service
+    newName: ghcr.io/garammm/trip-currency-ranking
+    newTag: sha-PLACEHOLDER
+  - name: history-service
+    newName: ghcr.io/garammm/trip-currency-history
+    newTag: sha-PLACEHOLDER
+  - name: data-ingestor
+    newName: ghcr.io/garammm/trip-currency-ingestor
+    newTag: sha-PLACEHOLDER
+  - name: frontend
+    newName: ghcr.io/garammm/trip-currency-frontend
+    newTag: sha-PLACEHOLDER
