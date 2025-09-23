@@ -46,7 +46,7 @@ spec:
     - port: 8000
       targetPort: 8000
       protocol: TCP
-      nodePort: 30081
+      nodePort: 31181
   type: NodePort
 ---
 apiVersion: apps/v1
@@ -97,7 +97,7 @@ spec:
     - port: 8000
       targetPort: 8000
       protocol: TCP
-      nodePort: 30082
+      nodePort: 31182
   type: NodePort
 ---
 apiVersion: apps/v1
@@ -148,7 +148,7 @@ spec:
     - port: 8000
       targetPort: 8000
       protocol: TCP
-      nodePort: 30083
+      nodePort: 31183
   type: NodePort
 ---
 apiVersion: apps/v1

@@ -15,16 +15,16 @@ resources:
 images:
   - name: currency-service
     newName: ghcr.io/garammm/trip-currency-currency
-    newTag: sha-PLACEHOLDER
+    newTag: sha-0beb8584bdb6c2e33ea7a1990683542fc81773f8
   - name: ranking-service
     newName: ghcr.io/garammm/trip-currency-ranking
-    newTag: sha-PLACEHOLDER
+    newTag: sha-0beb8584bdb6c2e33ea7a1990683542fc81773f8
   - name: history-service
     newName: ghcr.io/garammm/trip-currency-history
-    newTag: sha-PLACEHOLDER
+    newTag: sha-0beb8584bdb6c2e33ea7a1990683542fc81773f8
   - name: data-ingestor
     newName: ghcr.io/garammm/trip-currency-ingestor
-    newTag: sha-PLACEHOLDER
+    newTag: sha-0beb8584bdb6c2e33ea7a1990683542fc81773f8
   - name: frontend
     newName: ghcr.io/garammm/trip-currency-frontend
-    newTag: sha-PLACEHOLDER
+    newTag: sha-0beb8584bdb6c2e33ea7a1990683542fc81773f8
